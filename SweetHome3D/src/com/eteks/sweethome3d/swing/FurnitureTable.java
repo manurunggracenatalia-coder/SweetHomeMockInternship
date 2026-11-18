@@ -556,7 +556,7 @@ public class FurnitureTable extends JTable implements View, Printable {
    * strong link between user preferences and this table.  
    */
   private static class UserPreferencesChangeListener implements PropertyChangeListener {
-    private WeakReference<FurnitureTable>  furnitureTable;
+    private WeakReference<FurnitureTable>furnitureTable;
 
     public UserPreferencesChangeListener(FurnitureTable furnitureTable) {
       this.furnitureTable = new WeakReference<FurnitureTable>(furnitureTable);
@@ -576,7 +576,7 @@ public class FurnitureTable extends JTable implements View, Printable {
   }
 
   /**
-   * Adds <code>PropertyChange</code> and {@link FurnitureListener FurnitureListener} listeners
+   * Adds <code>PropertyChange</code> and {@linkFurnitureListener FurnitureListener} listeners
    * to home to update furniture sort in table when <code>furnitureSortedProperty</code>, 
    * <code>furnitureAscendingSorted</code> or furniture in <code>home</code> changes.
    */

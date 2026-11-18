@@ -1,0 +1,948 @@
+<html>
+<head>
+<title>CatalogPieceOfFurniture.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #5f826b; font-style: italic;}
+.s5 { color: #67a37c; font-style: italic;}
+.s6 { color: #2aacb8;}
+.s7 { color: #68a67e; font-style: italic;}
+.s8 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+CatalogPieceOfFurniture.java</font>
+</center></td></tr></table>
+<pre><span class="s0">/* 
+ * CatalogPieceOfFurniture.java 7 avr. 2006 
+ *  
+ * Sweet Home 3D, Copyright (c) 2006 Emmanuel PUYBARET / eTeks &lt;info@eteks.com&gt; 
+ *  
+ * This program is free software; you can redistribute it and/or modify it under 
+ * the terms of the GNU General Public License as published by the Free Software 
+ * Foundation; either version 2 of the License, or (at your option) any later 
+ * version. 
+ *  
+ * This program is distributed in the hope that it will be useful, but WITHOUT 
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS 
+ * FOR A PARTICULAR PURPOSE. See the GNU General Public License for more 
+ * details. 
+ *  
+ * You should have received a copy of the GNU General Public License along with 
+ * this program; if not, write to the Free Software Foundation, Inc., 59 Temple 
+ * Place, Suite 330, Boston, MA 02111-1307 USA 
+ */</span>
+<span class="s2">package </span><span class="s1">com</span><span class="s3">.</span><span class="s1">eteks</span><span class="s3">.</span><span class="s1">sweethome3d</span><span class="s3">.</span><span class="s1">model</span><span class="s3">;</span>
+
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">math</span><span class="s3">.</span><span class="s1">BigDecimal</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">text</span><span class="s3">.</span><span class="s1">Collator</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">util</span><span class="s3">.</span><span class="s1">ArrayList</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">util</span><span class="s3">.</span><span class="s1">List</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">util</span><span class="s3">.</span><span class="s1">Map</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">util</span><span class="s3">.</span><span class="s1">WeakHashMap</span><span class="s3">;</span>
+
+<span class="s4">/**</span>
+ <span class="s4">* A catalog piece of furniture.</span>
+ <span class="s4">* </span><span class="s5">@author </span><span class="s4">Emmanuel Puybaret</span>
+ <span class="s4">*/</span>
+<span class="s2">public class </span><span class="s1">CatalogPieceOfFurniture </span><span class="s2">implements </span><span class="s1">Comparable</span><span class="s3">&lt;</span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">&gt;, </span><span class="s1">PieceOfFurniture</span><span class="s3">, </span><span class="s1">CatalogItem </span><span class="s3">{</span>
+  <span class="s2">private static final float </span><span class="s3">[][] </span><span class="s1">INDENTITY_ROTATION </span><span class="s3">= </span><span class="s2">new float </span><span class="s3">[][] {{</span><span class="s6">1</span><span class="s3">, </span><span class="s6">0</span><span class="s3">, </span><span class="s6">0</span><span class="s3">}, {</span><span class="s6">0</span><span class="s3">, </span><span class="s6">1</span><span class="s3">, </span><span class="s6">0</span><span class="s3">}, {</span><span class="s6">0</span><span class="s3">, </span><span class="s6">0</span><span class="s3">, </span><span class="s6">1</span><span class="s3">}};</span>
+  <span class="s2">private static final byte </span><span class="s3">[][]  </span><span class="s1">EMPTY_CRITERIA     </span><span class="s3">= </span><span class="s2">new byte </span><span class="s3">[</span><span class="s6">0</span><span class="s3">][];</span>
+
+  <span class="s2">private final </span><span class="s1">String            id</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">String            name</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">String            description</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">String            information</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">String </span><span class="s3">[]         </span><span class="s1">tags</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">Long              creationDate</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">Float             grade</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">Content           icon</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">Content           planIcon</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">Content           model</span><span class="s3">;</span>
+  <span class="s2">private final float             </span><span class="s1">width</span><span class="s3">;</span>
+  <span class="s2">private final float             </span><span class="s1">depth</span><span class="s3">;</span>
+  <span class="s2">private final float             </span><span class="s1">height</span><span class="s3">;</span>
+  <span class="s2">private final boolean           </span><span class="s1">proportional</span><span class="s3">;</span>
+  <span class="s2">private final float             </span><span class="s1">elevation</span><span class="s3">;</span>
+  <span class="s2">private final float             </span><span class="s1">dropOnTopElevation</span><span class="s3">;</span>
+  <span class="s2">private final boolean           </span><span class="s1">movable</span><span class="s3">;</span>
+  <span class="s2">private final boolean           </span><span class="s1">doorOrWindow</span><span class="s3">;</span>
+  <span class="s2">private final float </span><span class="s3">[][]        </span><span class="s1">modelRotation</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">String            staircaseCutOutShape</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">String            creator</span><span class="s3">;</span>
+  <span class="s2">private final boolean           </span><span class="s1">backFaceShown</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">Integer           color</span><span class="s3">;</span>
+  <span class="s2">private final float             </span><span class="s1">iconYaw</span><span class="s3">;</span>
+  <span class="s2">private final boolean           </span><span class="s1">modifiable</span><span class="s3">;</span>
+  <span class="s2">private final boolean           </span><span class="s1">resizable</span><span class="s3">;</span>
+  <span class="s2">private final boolean           </span><span class="s1">deformable</span><span class="s3">;</span>
+  <span class="s2">private final boolean           </span><span class="s1">texturable</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">BigDecimal        price</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">BigDecimal        valueAddedTaxPercentage</span><span class="s3">;</span>
+  <span class="s2">private final </span><span class="s1">String            currency</span><span class="s3">;</span>
+
+  <span class="s2">private </span><span class="s1">FurnitureCategory       category</span><span class="s3">;</span>
+  <span class="s2">private byte </span><span class="s3">[]                 </span><span class="s1">filterCollationKey</span><span class="s3">;</span>
+
+  <span class="s2">private static final </span><span class="s1">Collator               COMPARATOR</span><span class="s3">;</span>
+  <span class="s2">private static final </span><span class="s1">Map</span><span class="s3">&lt;</span><span class="s1">String</span><span class="s3">, </span><span class="s2">byte </span><span class="s3">[][]&gt; </span><span class="s1">recentFilters</span><span class="s3">;</span>
+  
+  <span class="s2">static </span><span class="s3">{</span>
+    <span class="s1">COMPARATOR </span><span class="s3">= </span><span class="s1">Collator</span><span class="s3">.</span><span class="s1">getInstance</span><span class="s3">();</span>
+    <span class="s1">COMPARATOR</span><span class="s3">.</span><span class="s1">setStrength</span><span class="s3">(</span><span class="s1">Collator</span><span class="s3">.</span><span class="s1">PRIMARY</span><span class="s3">); </span>
+    <span class="s1">recentFilters </span><span class="s3">= </span><span class="s2">new </span><span class="s1">WeakHashMap</span><span class="s3">&lt;</span><span class="s1">String</span><span class="s3">, </span><span class="s2">byte</span><span class="s3">[][]&gt;();</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Creates a catalog piece of furniture.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">name  the name of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">icon content of the icon of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">model content of the 3D model of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">width  the width in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">depth  the depth in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">height  the height in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">movable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is movable</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">doorOrWindow if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is a door or a window</span>
+   <span class="s4">* </span><span class="s5">@deprecated </span><span class="s4">As of version 1.7, use constructor without </span><span class="s7">&lt;code&gt;</span><span class="s4">doorOrWindow</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">*             parameter since a catalog door and window is supposed to be an instance </span>
+   <span class="s4">*             of {</span><span class="s5">@link </span><span class="s4">CatalogDoorOrWindow} </span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String name</span><span class="s3">, </span><span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">doorOrWindow</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">(</span><span class="s2">null</span><span class="s3">, </span><span class="s1">name</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s1">icon</span><span class="s3">, </span><span class="s1">model</span><span class="s3">, </span><span class="s1">width</span><span class="s3">, </span><span class="s1">depth</span><span class="s3">, </span><span class="s1">height</span><span class="s3">, </span><span class="s6">0</span><span class="s3">, </span><span class="s1">movable</span><span class="s3">, </span><span class="s1">doorOrWindow</span><span class="s3">, </span>
+        <span class="s1">INDENTITY_ROTATION</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s2">true</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s2">null</span><span class="s3">);</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Creates an unmodifiable catalog piece of furniture of the default catalog.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">id    the id of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">name  the name of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">description the description of the new piece </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">icon content of the icon of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">model content of the 3D model of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">width  the width in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">depth  the depth in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">height  the height in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">elevation  the elevation in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">movable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is movable</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">doorOrWindow if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is a door or a window</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">modelRotation the rotation 3 by 3 matrix applied to the piece model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">creator the creator of the model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">resizable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the size of the new piece may be edited</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">price the price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">valueAddedTaxPercentage the Value Added Tax percentage applied to the </span>
+   <span class="s4">*             price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@deprecated </span><span class="s4">As of version 1.7, use constructor without </span><span class="s7">&lt;code&gt;</span><span class="s4">doorOrWindow</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">*             parameter since a catalog door and window is supposed to be an instance </span>
+   <span class="s4">*             of {</span><span class="s5">@link </span><span class="s4">CatalogDoorOrWindow} </span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String id</span><span class="s3">, </span><span class="s1">String name</span><span class="s3">, </span><span class="s1">String description</span><span class="s3">, </span><span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span><span class="s2">float </span><span class="s1">elevation</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">doorOrWindow</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">String creator</span><span class="s3">,</span>
+                                 <span class="s2">boolean </span><span class="s1">resizable</span><span class="s3">, </span><span class="s1">BigDecimal price</span><span class="s3">, </span><span class="s1">BigDecimal valueAddedTaxPercentage</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">(</span><span class="s1">id</span><span class="s3">, </span><span class="s1">name</span><span class="s3">, </span><span class="s1">description</span><span class="s3">, </span><span class="s1">icon</span><span class="s3">, </span><span class="s1">model</span><span class="s3">, </span><span class="s1">width</span><span class="s3">, </span><span class="s1">depth</span><span class="s3">, </span><span class="s1">height</span><span class="s3">, </span><span class="s1">elevation</span><span class="s3">, </span><span class="s1">movable</span><span class="s3">, </span>
+        <span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">creator</span><span class="s3">, </span><span class="s1">resizable</span><span class="s3">, </span><span class="s1">price</span><span class="s3">, </span><span class="s1">valueAddedTaxPercentage</span><span class="s3">);</span>
+  <span class="s3">}</span>
+         
+  <span class="s4">/**</span>
+   <span class="s4">* Creates an unmodifiable catalog piece of furniture of the default catalog.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">id    the id of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">name  the name of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">description the description of the new piece </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">icon content of the icon of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">model content of the 3D model of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">width  the width in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">depth  the depth in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">height  the height in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">elevation  the elevation in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">movable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is movable</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">modelRotation the rotation 3 by 3 matrix applied to the piece model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">creator the creator of the model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">resizable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the size of the new piece may be edited</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">price the price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">valueAddedTaxPercentage the Value Added Tax percentage applied to the </span>
+   <span class="s4">*             price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">1.7</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String id</span><span class="s3">, </span><span class="s1">String name</span><span class="s3">, </span><span class="s1">String description</span><span class="s3">, </span><span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span><span class="s2">float </span><span class="s1">elevation</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">String creator</span><span class="s3">,</span>
+                                 <span class="s2">boolean </span><span class="s1">resizable</span><span class="s3">, </span><span class="s1">BigDecimal price</span><span class="s3">, </span><span class="s1">BigDecimal valueAddedTaxPercentage</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">(</span><span class="s1">id</span><span class="s3">, </span><span class="s1">name</span><span class="s3">, </span><span class="s1">description</span><span class="s3">, </span><span class="s1">icon</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s1">model</span><span class="s3">, </span><span class="s1">width</span><span class="s3">, </span><span class="s1">depth</span><span class="s3">, </span><span class="s1">height</span><span class="s3">, </span><span class="s1">elevation</span><span class="s3">, </span><span class="s1">movable</span><span class="s3">, </span>
+        <span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">creator</span><span class="s3">, </span><span class="s1">resizable</span><span class="s3">, </span><span class="s1">price</span><span class="s3">, </span><span class="s1">valueAddedTaxPercentage</span><span class="s3">);</span>
+  <span class="s3">}</span>
+         
+  <span class="s4">/**</span>
+   <span class="s4">* Creates an unmodifiable catalog piece of furniture of the default catalog.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">id    the id of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">name  the name of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">description the description of the new piece </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">icon content of the icon of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">planIcon content of the icon of the new piece displayed in plan</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">model content of the 3D model of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">width  the width in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">depth  the depth in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">height  the height in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">elevation  the elevation in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">movable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is movable</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">modelRotation the rotation 3 by 3 matrix applied to the piece model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">creator the creator of the model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">resizable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the size of the new piece may be edited</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">price the price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">valueAddedTaxPercentage the Value Added Tax percentage applied to the </span>
+   <span class="s4">*             price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">2.2</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String id</span><span class="s3">, </span><span class="s1">String name</span><span class="s3">, </span><span class="s1">String description</span><span class="s3">, </span>
+                                 <span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content planIcon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span><span class="s2">float </span><span class="s1">elevation</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">String creator</span><span class="s3">,</span>
+                                 <span class="s2">boolean </span><span class="s1">resizable</span><span class="s3">, </span><span class="s1">BigDecimal price</span><span class="s3">, </span><span class="s1">BigDecimal valueAddedTaxPercentage</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">(</span><span class="s1">id</span><span class="s3">, </span><span class="s1">name</span><span class="s3">, </span><span class="s1">description</span><span class="s3">, </span><span class="s1">icon</span><span class="s3">, </span><span class="s1">planIcon</span><span class="s3">, </span><span class="s1">model</span><span class="s3">, </span><span class="s1">width</span><span class="s3">, </span><span class="s1">depth</span><span class="s3">, </span><span class="s1">height</span><span class="s3">, </span><span class="s1">elevation</span><span class="s3">, </span><span class="s1">movable</span><span class="s3">, </span>
+        <span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">creator</span><span class="s3">, </span><span class="s1">resizable</span><span class="s3">, </span><span class="s2">true</span><span class="s3">, </span><span class="s2">true</span><span class="s3">, </span><span class="s1">price</span><span class="s3">, </span><span class="s1">valueAddedTaxPercentage</span><span class="s3">);</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Creates an unmodifiable catalog piece of furniture of the default catalog.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">id    the id of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">name  the name of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">description the description of the new piece </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">icon content of the icon of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">planIcon content of the icon of the new piece displayed in plan</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">model content of the 3D model of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">width  the width in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">depth  the depth in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">height  the height in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">elevation  the elevation in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">movable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is movable</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">modelRotation the rotation 3 by 3 matrix applied to the piece model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">creator the creator of the model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">resizable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the size of the new piece may be edited</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">deformable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the width, depth and height of the new piece may </span>
+   <span class="s4">*            change independently from each other</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">texturable if </span><span class="s7">&lt;code&gt;</span><span class="s4">false</span><span class="s7">&lt;/code&gt; </span><span class="s4">this piece should always keep the same color or texture.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">price the price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">valueAddedTaxPercentage the Value Added Tax percentage applied to the </span>
+   <span class="s4">*             price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">3.0</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String id</span><span class="s3">, </span><span class="s1">String name</span><span class="s3">, </span><span class="s1">String description</span><span class="s3">, </span>
+                                 <span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content planIcon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span><span class="s2">float </span><span class="s1">elevation</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">String creator</span><span class="s3">,</span>
+                                 <span class="s2">boolean </span><span class="s1">resizable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">deformable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">texturable</span><span class="s3">, </span>
+                                 <span class="s1">BigDecimal price</span><span class="s3">, </span><span class="s1">BigDecimal valueAddedTaxPercentage</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">(</span><span class="s1">id</span><span class="s3">, </span><span class="s1">name</span><span class="s3">, </span><span class="s1">description</span><span class="s3">, </span><span class="s1">icon</span><span class="s3">, </span><span class="s1">planIcon</span><span class="s3">, </span><span class="s1">model</span><span class="s3">, </span><span class="s1">width</span><span class="s3">, </span><span class="s1">depth</span><span class="s3">, </span><span class="s1">height</span><span class="s3">, </span><span class="s1">elevation</span><span class="s3">, </span>
+        <span class="s1">movable</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">creator</span><span class="s3">, </span><span class="s1">resizable</span><span class="s3">, </span><span class="s1">deformable</span><span class="s3">, </span><span class="s1">texturable</span><span class="s3">,</span>
+        <span class="s1">price</span><span class="s3">, </span><span class="s1">valueAddedTaxPercentage</span><span class="s3">, </span><span class="s2">null</span><span class="s3">);</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Creates an unmodifiable catalog piece of furniture of the default catalog.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">id    the id of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">name  the name of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">description the description of the new piece </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">icon content of the icon of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">planIcon content of the icon of the new piece displayed in plan</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">model content of the 3D model of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">width  the width in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">depth  the depth in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">height  the height in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">elevation  the elevation in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">movable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is movable</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">staircaseCutOutShape the shape used to cut out upper levels when they intersect </span>
+   <span class="s4">*            with the piece like a staircase</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">modelRotation the rotation 3 by 3 matrix applied to the piece model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">creator the creator of the model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">resizable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the size of the new piece may be edited</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">deformable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the width, depth and height of the new piece may </span>
+   <span class="s4">*            change independently from each other</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">texturable if </span><span class="s7">&lt;code&gt;</span><span class="s4">false</span><span class="s7">&lt;/code&gt; </span><span class="s4">this piece should always keep the same color or texture.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">price the price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">valueAddedTaxPercentage the Value Added Tax percentage applied to the </span>
+   <span class="s4">*             price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">currency the price currency, noted with ISO 4217 code, or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">3.4</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String id</span><span class="s3">, </span><span class="s1">String name</span><span class="s3">, </span><span class="s1">String description</span><span class="s3">, </span>
+                                 <span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content planIcon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">elevation</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s1">String staircaseCutOutShape</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">String creator</span><span class="s3">,</span>
+                                 <span class="s2">boolean </span><span class="s1">resizable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">deformable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">texturable</span><span class="s3">, </span>
+                                 <span class="s1">BigDecimal price</span><span class="s3">, </span><span class="s1">BigDecimal valueAddedTaxPercentage</span><span class="s3">, </span><span class="s1">String currency</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">(</span><span class="s1">id</span><span class="s3">, </span><span class="s1">name</span><span class="s3">, </span><span class="s1">description</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s2">new </span><span class="s1">String </span><span class="s3">[</span><span class="s6">0</span><span class="s3">], </span><span class="s2">null</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s1">icon</span><span class="s3">, </span><span class="s1">planIcon</span><span class="s3">, </span><span class="s1">model</span><span class="s3">, </span><span class="s1">width</span><span class="s3">, </span><span class="s1">depth</span><span class="s3">, </span>
+        <span class="s1">height</span><span class="s3">, </span><span class="s1">elevation</span><span class="s3">, </span><span class="s1">movable</span><span class="s3">, </span><span class="s1">staircaseCutOutShape</span><span class="s3">, </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">creator</span><span class="s3">, </span><span class="s1">resizable</span><span class="s3">, </span><span class="s1">deformable</span><span class="s3">,</span>
+        <span class="s1">texturable</span><span class="s3">, </span><span class="s1">price</span><span class="s3">, </span><span class="s1">valueAddedTaxPercentage</span><span class="s3">, </span><span class="s1">currency</span><span class="s3">);</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Creates an unmodifiable catalog piece of furniture of the default catalog.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">id    the id of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">name  the name of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">description the description of the new piece </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">information additional information associated to the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">tags tags associated to the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">creationDate creation date of the new piece in milliseconds since the epoch </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">grade grade of the piece of furniture or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">icon content of the icon of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">planIcon content of the icon of the new piece displayed in plan</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">model content of the 3D model of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">width  the width in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">depth  the depth in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">height  the height in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">elevation  the elevation in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">movable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is movable</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">staircaseCutOutShape the shape used to cut out upper levels when they intersect </span>
+   <span class="s4">*            with the piece like a staircase</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">modelRotation the rotation 3 by 3 matrix applied to the piece model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">creator the creator of the model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">resizable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the size of the new piece may be edited</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">deformable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the width, depth and height of the new piece may </span>
+   <span class="s4">*            change independently from each other</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">texturable if </span><span class="s7">&lt;code&gt;</span><span class="s4">false</span><span class="s7">&lt;/code&gt; </span><span class="s4">this piece should always keep the same color or texture.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">price the price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">valueAddedTaxPercentage the Value Added Tax percentage applied to the </span>
+   <span class="s4">*             price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">currency the price currency, noted with ISO 4217 code, or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">3.6</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String id</span><span class="s3">, </span><span class="s1">String name</span><span class="s3">, </span><span class="s1">String description</span><span class="s3">, </span>
+                                 <span class="s1">String information</span><span class="s3">, </span><span class="s1">String </span><span class="s3">[] </span><span class="s1">tags</span><span class="s3">, </span><span class="s1">Long creationDate</span><span class="s3">, </span><span class="s1">Float grade</span><span class="s3">, </span>
+                                 <span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content planIcon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">elevation</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s1">String staircaseCutOutShape</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">String creator</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">resizable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">deformable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">texturable</span><span class="s3">, </span>
+                                 <span class="s1">BigDecimal price</span><span class="s3">, </span><span class="s1">BigDecimal valueAddedTaxPercentage</span><span class="s3">, </span><span class="s1">String currency</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">(</span><span class="s1">id</span><span class="s3">, </span><span class="s1">name</span><span class="s3">, </span><span class="s1">description</span><span class="s3">, </span><span class="s1">information</span><span class="s3">, </span><span class="s1">tags</span><span class="s3">, </span><span class="s1">creationDate</span><span class="s3">, </span><span class="s1">grade</span><span class="s3">, </span><span class="s1">icon</span><span class="s3">, </span><span class="s1">planIcon</span><span class="s3">, </span><span class="s1">model</span><span class="s3">, </span><span class="s1">width</span><span class="s3">, </span><span class="s1">depth</span><span class="s3">, </span>
+        <span class="s1">height</span><span class="s3">, </span><span class="s1">elevation</span><span class="s3">, </span><span class="s6">1f</span><span class="s3">, </span><span class="s1">movable</span><span class="s3">, </span><span class="s2">false</span><span class="s3">, </span><span class="s1">staircaseCutOutShape</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s2">false</span><span class="s3">, </span><span class="s1">creator</span><span class="s3">, </span><span class="s1">resizable</span><span class="s3">, </span><span class="s1">deformable</span><span class="s3">,</span>
+        <span class="s1">texturable</span><span class="s3">, </span><span class="s1">price</span><span class="s3">, </span><span class="s1">valueAddedTaxPercentage</span><span class="s3">, </span><span class="s1">currency</span><span class="s3">, (</span><span class="s2">float</span><span class="s3">)</span><span class="s1">Math</span><span class="s3">.</span><span class="s1">PI </span><span class="s3">/ </span><span class="s6">8</span><span class="s3">, </span><span class="s2">true</span><span class="s3">, </span><span class="s2">false</span><span class="s3">);</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Creates an unmodifiable catalog piece of furniture of the default catalog.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">id    the id of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">name  the name of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">description the description of the new piece </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">information additional information associated to the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">tags tags associated to the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">creationDate creation date of the new piece in milliseconds since the epoch </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">grade grade of the piece of furniture or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">icon content of the icon of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">planIcon content of the icon of the new piece displayed in plan</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">model content of the 3D model of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">width  the width in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">depth  the depth in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">height  the height in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">elevation  the elevation in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">dropOnTopElevation  a percentage of the height at which should be placed </span>
+   <span class="s4">*            an object dropped on the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">movable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is movable</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">staircaseCutOutShape the shape used to cut out upper levels when they intersect </span>
+   <span class="s4">*            with the piece like a staircase</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">modelRotation the rotation 3 by 3 matrix applied to the piece model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">creator the creator of the model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">resizable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the size of the new piece may be edited</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">deformable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the width, depth and height of the new piece may </span>
+   <span class="s4">*            change independently from each other</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">texturable if </span><span class="s7">&lt;code&gt;</span><span class="s4">false</span><span class="s7">&lt;/code&gt; </span><span class="s4">this piece should always keep the same color or texture.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">price the price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">valueAddedTaxPercentage the Value Added Tax percentage applied to the </span>
+   <span class="s4">*             price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">currency the price currency, noted with ISO 4217 code, or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">4.4 </span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String id</span><span class="s3">, </span><span class="s1">String name</span><span class="s3">, </span><span class="s1">String description</span><span class="s3">, </span>
+                                 <span class="s1">String information</span><span class="s3">, </span><span class="s1">String </span><span class="s3">[] </span><span class="s1">tags</span><span class="s3">, </span><span class="s1">Long creationDate</span><span class="s3">, </span><span class="s1">Float grade</span><span class="s3">, </span>
+                                 <span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content planIcon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">elevation</span><span class="s3">, </span><span class="s2">float </span><span class="s1">dropOnTopElevation</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s1">String staircaseCutOutShape</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">String creator</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">resizable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">deformable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">texturable</span><span class="s3">, </span>
+                                 <span class="s1">BigDecimal price</span><span class="s3">, </span><span class="s1">BigDecimal valueAddedTaxPercentage</span><span class="s3">, </span><span class="s1">String currency</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">(</span><span class="s1">id</span><span class="s3">, </span><span class="s1">name</span><span class="s3">, </span><span class="s1">description</span><span class="s3">, </span><span class="s1">information</span><span class="s3">, </span><span class="s1">tags</span><span class="s3">, </span><span class="s1">creationDate</span><span class="s3">, </span><span class="s1">grade</span><span class="s3">, </span><span class="s1">icon</span><span class="s3">, </span><span class="s1">planIcon</span><span class="s3">, </span><span class="s1">model</span><span class="s3">, </span><span class="s1">width</span><span class="s3">, </span><span class="s1">depth</span><span class="s3">, </span><span class="s1">height</span><span class="s3">, </span>
+        <span class="s1">elevation</span><span class="s3">, </span><span class="s1">dropOnTopElevation</span><span class="s3">, </span><span class="s1">movable</span><span class="s3">, </span><span class="s1">staircaseCutOutShape</span><span class="s3">, </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s2">false</span><span class="s3">, </span>
+        <span class="s1">creator</span><span class="s3">, </span><span class="s1">resizable</span><span class="s3">, </span><span class="s1">deformable</span><span class="s3">, </span><span class="s1">texturable</span><span class="s3">, </span><span class="s1">price</span><span class="s3">, </span><span class="s1">valueAddedTaxPercentage</span><span class="s3">, </span><span class="s1">currency</span><span class="s3">);</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Creates an unmodifiable catalog piece of furniture of the default catalog.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">id    the id of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">name  the name of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">description the description of the new piece </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">information additional information associated to the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">tags tags associated to the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">creationDate creation date of the new piece in milliseconds since the epoch </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">grade grade of the piece of furniture or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">icon content of the icon of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">planIcon content of the icon of the new piece displayed in plan</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">model content of the 3D model of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">width  the width in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">depth  the depth in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">height  the height in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">elevation  the elevation in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">dropOnTopElevation  a percentage of the height at which should be placed </span>
+   <span class="s4">*            an object dropped on the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">movable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is movable</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">staircaseCutOutShape the shape used to cut out upper levels when they intersect </span>
+   <span class="s4">*            with the piece like a staircase</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">modelRotation the rotation 3 by 3 matrix applied to the piece model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">backFaceShown </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if back face should be shown instead of front faces</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">creator the creator of the model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">resizable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the size of the new piece may be edited</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">deformable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the width, depth and height of the new piece may </span>
+   <span class="s4">*            change independently from each other</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">texturable if </span><span class="s7">&lt;code&gt;</span><span class="s4">false</span><span class="s7">&lt;/code&gt; </span><span class="s4">this piece should always keep the same color or texture.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">price the price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">valueAddedTaxPercentage the Value Added Tax percentage applied to the </span>
+   <span class="s4">*             price of the new piece or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">currency the price currency, noted with ISO 4217 code, or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">5.3 </span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String id</span><span class="s3">, </span><span class="s1">String name</span><span class="s3">, </span><span class="s1">String description</span><span class="s3">, </span>
+                                 <span class="s1">String information</span><span class="s3">, </span><span class="s1">String </span><span class="s3">[] </span><span class="s1">tags</span><span class="s3">, </span><span class="s1">Long creationDate</span><span class="s3">, </span><span class="s1">Float grade</span><span class="s3">, </span>
+                                 <span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content planIcon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">elevation</span><span class="s3">, </span><span class="s2">float </span><span class="s1">dropOnTopElevation</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s1">String staircaseCutOutShape</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">backFaceShown</span><span class="s3">, </span><span class="s1">String creator</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">resizable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">deformable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">texturable</span><span class="s3">, </span>
+                                 <span class="s1">BigDecimal price</span><span class="s3">, </span><span class="s1">BigDecimal valueAddedTaxPercentage</span><span class="s3">, </span><span class="s1">String currency</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">(</span><span class="s1">id</span><span class="s3">, </span><span class="s1">name</span><span class="s3">, </span><span class="s1">description</span><span class="s3">, </span><span class="s1">information</span><span class="s3">, </span><span class="s1">tags</span><span class="s3">, </span><span class="s1">creationDate</span><span class="s3">, </span><span class="s1">grade</span><span class="s3">, </span><span class="s1">icon</span><span class="s3">, </span><span class="s1">planIcon</span><span class="s3">, </span><span class="s1">model</span><span class="s3">, </span><span class="s1">width</span><span class="s3">, </span><span class="s1">depth</span><span class="s3">, </span>
+        <span class="s1">height</span><span class="s3">, </span><span class="s1">elevation</span><span class="s3">, </span><span class="s1">dropOnTopElevation</span><span class="s3">, </span><span class="s1">movable</span><span class="s3">, </span><span class="s2">false</span><span class="s3">, </span><span class="s1">staircaseCutOutShape</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">backFaceShown</span><span class="s3">, </span>
+        <span class="s1">creator</span><span class="s3">, </span><span class="s1">resizable</span><span class="s3">, </span><span class="s1">deformable</span><span class="s3">, </span><span class="s1">texturable</span><span class="s3">, </span><span class="s1">price</span><span class="s3">, </span><span class="s1">valueAddedTaxPercentage</span><span class="s3">, </span><span class="s1">currency</span><span class="s3">, (</span><span class="s2">float</span><span class="s3">)</span><span class="s1">Math</span><span class="s3">.</span><span class="s1">PI </span><span class="s3">/ </span><span class="s6">8</span><span class="s3">, </span><span class="s2">true</span><span class="s3">, </span><span class="s2">false</span><span class="s3">);</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Creates a modifiable catalog piece of furniture with all its values.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">name  the name of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">icon content of the icon of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">model content of the 3D model of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">width  the width in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">depth  the depth in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">height  the height in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">elevation  the elevation in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">movable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is movable</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">doorOrWindow if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is a door or a window</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">color the color of the piece as RGB code or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span><span class="s4">if piece color is unchanged</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">modelRotation the rotation 3 by 3 matrix applied to the piece model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">backFaceShown </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if back face should be shown instead of front faces</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">iconYaw the yaw angle used to create the piece icon</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">proportional if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, size proportions will be kept </span>
+   <span class="s4">* </span><span class="s5">@deprecated </span><span class="s4">As of version 1.7, use constructor without </span><span class="s7">&lt;code&gt;</span><span class="s4">doorOrWindow</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">*             parameter since a catalog door and window is supposed to be an instance </span>
+   <span class="s4">*             of {</span><span class="s5">@link </span><span class="s4">CatalogDoorOrWindow} </span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String name</span><span class="s3">, </span><span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span><span class="s2">float </span><span class="s1">elevation</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">doorOrWindow</span><span class="s3">, </span><span class="s1">Integer color</span><span class="s3">,</span>
+                                 <span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">backFaceShown</span><span class="s3">,</span>
+                                 <span class="s2">float </span><span class="s1">iconYaw</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">proportional</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">(</span><span class="s1">name</span><span class="s3">, </span><span class="s1">icon</span><span class="s3">, </span><span class="s1">model</span><span class="s3">, </span><span class="s1">width</span><span class="s3">, </span><span class="s1">depth</span><span class="s3">, </span><span class="s1">height</span><span class="s3">, </span><span class="s1">elevation</span><span class="s3">, </span><span class="s1">movable</span><span class="s3">, </span>
+        <span class="s1">color</span><span class="s3">, </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">backFaceShown</span><span class="s3">, </span><span class="s1">iconYaw</span><span class="s3">, </span><span class="s1">proportional</span><span class="s3">);</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Creates a modifiable catalog piece of furniture with all its values.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">name  the name of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">icon content of the icon of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">model content of the 3D model of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">width  the width in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">depth  the depth in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">height  the height in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">elevation  the elevation in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">movable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is movable</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">color the color of the piece as RGB code or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span><span class="s4">if piece color is unchanged</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">modelRotation the rotation 3 by 3 matrix applied to the piece model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">backFaceShown </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if back face should be shown</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">iconYaw the yaw angle used to create the piece icon</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">proportional if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, size proportions will be kept</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">1.7 </span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String name</span><span class="s3">, </span><span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span><span class="s2">float </span><span class="s1">elevation</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s1">Integer color</span><span class="s3">,</span>
+                                 <span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">backFaceShown</span><span class="s3">,</span>
+                                 <span class="s2">float </span><span class="s1">iconYaw</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">proportional</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">(</span><span class="s1">name</span><span class="s3">, </span><span class="s1">icon</span><span class="s3">, </span><span class="s1">model</span><span class="s3">, </span><span class="s1">width</span><span class="s3">, </span><span class="s1">depth</span><span class="s3">, </span><span class="s1">height</span><span class="s3">, </span><span class="s1">elevation</span><span class="s3">, </span><span class="s1">movable</span><span class="s3">,  </span>
+        <span class="s2">null</span><span class="s3">, </span><span class="s1">color</span><span class="s3">, </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">backFaceShown</span><span class="s3">, </span><span class="s1">iconYaw</span><span class="s3">, </span><span class="s1">proportional</span><span class="s3">);</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Creates a modifiable catalog piece of furniture with all its values.</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">name  the name of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">icon content of the icon of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">model content of the 3D model of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">width  the width in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">depth  the depth in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">height  the height in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">elevation  the elevation in centimeters of the new piece</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">movable if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, the new piece is movable</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">staircaseCutOutShape the shape used to cut out upper levels when they intersect </span>
+   <span class="s4">*            with the piece like a staircase</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">color the color of the piece as RGB code or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span><span class="s4">if piece color is unchanged</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">modelRotation the rotation 3 by 3 matrix applied to the piece model</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">backFaceShown </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if back face should be shown</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">iconYaw the yaw angle used to create the piece icon</span>
+   <span class="s4">* </span><span class="s5">@param </span><span class="s4">proportional if </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt;</span><span class="s4">, size proportions will be kept</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">3.4 </span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String name</span><span class="s3">, </span><span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                 <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span><span class="s2">float </span><span class="s1">elevation</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s1">String staircaseCutOutShape</span><span class="s3">,</span>
+                                 <span class="s1">Integer color</span><span class="s3">, </span><span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">, </span>
+                                 <span class="s2">boolean </span><span class="s1">backFaceShown</span><span class="s3">, </span><span class="s2">float </span><span class="s1">iconYaw</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">proportional</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">(</span><span class="s2">null</span><span class="s3">, </span><span class="s1">name</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s2">new </span><span class="s1">String </span><span class="s3">[</span><span class="s6">0</span><span class="s3">], </span><span class="s1">System</span><span class="s3">.</span><span class="s1">currentTimeMillis</span><span class="s3">(), </span><span class="s2">null</span><span class="s3">, </span><span class="s1">icon</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s1">model</span><span class="s3">, </span><span class="s1">width</span><span class="s3">, </span><span class="s1">depth</span><span class="s3">, </span><span class="s1">height</span><span class="s3">, </span><span class="s1">elevation</span><span class="s3">, </span><span class="s6">1f</span><span class="s3">,</span>
+        <span class="s1">movable</span><span class="s3">, </span><span class="s2">false</span><span class="s3">, </span><span class="s1">staircaseCutOutShape</span><span class="s3">, </span><span class="s1">color</span><span class="s3">, </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s1">backFaceShown</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s2">true</span><span class="s3">, </span><span class="s2">true</span><span class="s3">, </span><span class="s2">true</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s2">null</span><span class="s3">, </span><span class="s1">iconYaw</span><span class="s3">, </span><span class="s1">proportional</span><span class="s3">, </span><span class="s2">true</span><span class="s3">);</span>
+  <span class="s3">}</span>
+  
+  <span class="s2">private </span><span class="s1">CatalogPieceOfFurniture</span><span class="s3">(</span><span class="s1">String id</span><span class="s3">, </span><span class="s1">String name</span><span class="s3">, </span><span class="s1">String description</span><span class="s3">, </span>
+                                  <span class="s1">String information</span><span class="s3">, </span><span class="s1">String </span><span class="s3">[] </span><span class="s1">tags</span><span class="s3">, </span><span class="s1">Long creationDate</span><span class="s3">, </span><span class="s1">Float grade</span><span class="s3">, </span>
+                                  <span class="s1">Content icon</span><span class="s3">, </span><span class="s1">Content planIcon</span><span class="s3">, </span><span class="s1">Content model</span><span class="s3">, </span>
+                                  <span class="s2">float </span><span class="s1">width</span><span class="s3">, </span><span class="s2">float </span><span class="s1">depth</span><span class="s3">, </span><span class="s2">float </span><span class="s1">height</span><span class="s3">, </span>
+                                  <span class="s2">float </span><span class="s1">elevation</span><span class="s3">, </span><span class="s2">float </span><span class="s1">dropOnTopElevation</span><span class="s3">, </span>
+                                  <span class="s2">boolean </span><span class="s1">movable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">doorOrWindow</span><span class="s3">, </span><span class="s1">String staircaseCutOutShape</span><span class="s3">,</span>
+                                  <span class="s1">Integer color</span><span class="s3">, </span><span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">backFaceShown</span><span class="s3">,</span>
+                                  <span class="s1">String creator</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">resizable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">deformable</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">texturable</span><span class="s3">, </span>
+                                  <span class="s1">BigDecimal price</span><span class="s3">, </span><span class="s1">BigDecimal valueAddedTaxPercentage</span><span class="s3">, </span><span class="s1">String currency</span><span class="s3">, </span>
+                                  <span class="s2">float </span><span class="s1">iconYaw</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">proportional</span><span class="s3">, </span><span class="s2">boolean </span><span class="s1">modifiable</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">id </span><span class="s3">= </span><span class="s1">id</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">name </span><span class="s3">= </span><span class="s1">name</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">description </span><span class="s3">= </span><span class="s1">description</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">information </span><span class="s3">= </span><span class="s1">information</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">tags </span><span class="s3">= </span><span class="s1">tags</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">creationDate </span><span class="s3">= </span><span class="s1">creationDate</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">grade </span><span class="s3">= </span><span class="s1">grade</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">icon </span><span class="s3">= </span><span class="s1">icon</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">planIcon </span><span class="s3">= </span><span class="s1">planIcon</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">model </span><span class="s3">= </span><span class="s1">model</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">width </span><span class="s3">= </span><span class="s1">width</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">depth </span><span class="s3">= </span><span class="s1">depth</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">height </span><span class="s3">= </span><span class="s1">height</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">elevation </span><span class="s3">= </span><span class="s1">elevation</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">dropOnTopElevation </span><span class="s3">= </span><span class="s1">dropOnTopElevation</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">movable </span><span class="s3">= </span><span class="s1">movable</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">doorOrWindow </span><span class="s3">= </span><span class="s1">doorOrWindow</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">color </span><span class="s3">= </span><span class="s1">color</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">staircaseCutOutShape </span><span class="s3">= </span><span class="s1">staircaseCutOutShape</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">creator </span><span class="s3">= </span><span class="s1">creator</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">price </span><span class="s3">= </span><span class="s1">price</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">valueAddedTaxPercentage </span><span class="s3">= </span><span class="s1">valueAddedTaxPercentage</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">currency </span><span class="s3">= </span><span class="s1">currency</span><span class="s3">;</span>
+    <span class="s2">if </span><span class="s3">(</span><span class="s1">modelRotation </span><span class="s3">== </span><span class="s2">null</span><span class="s3">) {</span>
+      <span class="s2">this</span><span class="s3">.</span><span class="s1">modelRotation </span><span class="s3">= </span><span class="s1">INDENTITY_ROTATION</span><span class="s3">;</span>
+    <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+      <span class="s2">this</span><span class="s3">.</span><span class="s1">modelRotation </span><span class="s3">= </span><span class="s1">deepCopy</span><span class="s3">(</span><span class="s1">modelRotation</span><span class="s3">);</span>
+    <span class="s3">}</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">backFaceShown </span><span class="s3">= </span><span class="s1">backFaceShown</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">resizable </span><span class="s3">= </span><span class="s1">resizable</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">deformable </span><span class="s3">= </span><span class="s1">deformable</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">texturable </span><span class="s3">= </span><span class="s1">texturable</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">iconYaw </span><span class="s3">= </span><span class="s1">iconYaw</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">proportional </span><span class="s3">= </span><span class="s1">proportional</span><span class="s3">;</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">modifiable </span><span class="s3">= </span><span class="s1">modifiable</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the ID of this piece of furniture or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span><span class="s4">.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">String getId</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">id</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the name of this piece of furniture.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">String getName</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">name</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the description of this piece of furniture.</span>
+   <span class="s4">* The returned value may be </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span><span class="s4">.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">String getDescription</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">description</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the additional information associated to this piece, or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span><span class="s4">.</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">3.6</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">String getInformation</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">information</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the tags associated to this piece.</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">3.6</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">String </span><span class="s3">[] </span><span class="s1">getTags</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">tags</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the creation date of this piece in milliseconds since the epoch, </span>
+   <span class="s4">* or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span><span class="s4">if no date is given to this piece.</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">3.6</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">Long getCreationDate</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">creationDate</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the grade of this piece, or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span><span class="s4">if no grade is given to this piece.</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">3.6</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">Float getGrade</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">grade</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the depth of this piece of furniture.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public float </span><span class="s1">getDepth</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">depth</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the height of this piece of furniture.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public float </span><span class="s1">getHeight</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">height</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the width of this piece of furniture.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public float </span><span class="s1">getWidth</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">width</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the elevation of this piece of furniture.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public float </span><span class="s1">getElevation</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">elevation</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the elevation at which should be placed an object dropped on this piece.</span>
+   <span class="s4">* </span><span class="s5">@return </span><span class="s4">a percentage of the height of this piece. A negative value means that the piece </span>
+   <span class="s4">*         should be ignored when an object is dropped on it. </span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">4.4 </span>
+   <span class="s4">*/</span>
+  <span class="s2">public float </span><span class="s1">getDropOnTopElevation</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">dropOnTopElevation</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if this piece of furniture is movable.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public boolean </span><span class="s1">isMovable</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">movable</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if this piece of furniture is a door or a window.</span>
+   <span class="s4">* As this method existed before {</span><span class="s5">@linkplain </span><span class="s4">CatalogDoorOrWindow CatalogDoorOrWindow} class,</span>
+   <span class="s4">* you shouldn't rely on the value returned by this method to guess if a piece</span>
+   <span class="s4">* is an instance of </span><span class="s7">&lt;code&gt;</span><span class="s4">DoorOrWindow</span><span class="s7">&lt;/code&gt; </span><span class="s4">class.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public boolean </span><span class="s1">isDoorOrWindow</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">doorOrWindow</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the icon of this piece of furniture.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">Content getIcon</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">icon</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the icon of this piece of furniture displayed in plan or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span><span class="s4">.</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">2.2</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">Content getPlanIcon</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">planIcon</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the 3D model of this piece of furniture.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">Content getModel</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">model</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the rotation 3 by 3 matrix of this piece of furniture that ensures </span>
+   <span class="s4">* its model is correctly oriented.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public float </span><span class="s3">[][] </span><span class="s1">getModelRotation</span><span class="s3">() {</span>
+    <span class="s0">// Return a deep copy to avoid any misuse of piece data</span>
+    <span class="s2">return </span><span class="s1">deepCopy</span><span class="s3">(</span><span class="s2">this</span><span class="s3">.</span><span class="s1">modelRotation</span><span class="s3">);</span>
+  <span class="s3">}</span>
+
+  <span class="s2">private float </span><span class="s3">[][] </span><span class="s1">deepCopy</span><span class="s3">(</span><span class="s2">float </span><span class="s3">[][] </span><span class="s1">modelRotation</span><span class="s3">) {</span>
+    <span class="s2">return new float </span><span class="s3">[][] {{</span><span class="s1">modelRotation </span><span class="s3">[</span><span class="s6">0</span><span class="s3">][</span><span class="s6">0</span><span class="s3">], </span><span class="s1">modelRotation </span><span class="s3">[</span><span class="s6">0</span><span class="s3">][</span><span class="s6">1</span><span class="s3">], </span><span class="s1">modelRotation </span><span class="s3">[</span><span class="s6">0</span><span class="s3">][</span><span class="s6">2</span><span class="s3">]},</span>
+                           <span class="s3">{</span><span class="s1">modelRotation </span><span class="s3">[</span><span class="s6">1</span><span class="s3">][</span><span class="s6">0</span><span class="s3">], </span><span class="s1">modelRotation </span><span class="s3">[</span><span class="s6">1</span><span class="s3">][</span><span class="s6">1</span><span class="s3">], </span><span class="s1">modelRotation </span><span class="s3">[</span><span class="s6">1</span><span class="s3">][</span><span class="s6">2</span><span class="s3">]},</span>
+                           <span class="s3">{</span><span class="s1">modelRotation </span><span class="s3">[</span><span class="s6">2</span><span class="s3">][</span><span class="s6">0</span><span class="s3">], </span><span class="s1">modelRotation </span><span class="s3">[</span><span class="s6">2</span><span class="s3">][</span><span class="s6">1</span><span class="s3">], </span><span class="s1">modelRotation </span><span class="s3">[</span><span class="s6">2</span><span class="s3">][</span><span class="s6">2</span><span class="s3">]}};</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the shape used to cut out upper levels when they intersect with the piece   </span>
+   <span class="s4">* like a staircase.</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">3.4</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">String getStaircaseCutOutShape</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">staircaseCutOutShape</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the creator of this piece.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">String getCreator</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">creator</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if the back face of the piece of furniture</span>
+   <span class="s4">* model should be displayed.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public boolean </span><span class="s1">isBackFaceShown</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">backFaceShown</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the color of this piece of furniture.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">Integer getColor</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">color</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the yaw angle used to create the piece icon.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public float </span><span class="s1">getIconYaw</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">iconYaw</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if size proportions should be kept.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public boolean </span><span class="s1">isProportional</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">proportional</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if this piece is modifiable (not read from resources).</span>
+   <span class="s4">*/</span>
+  <span class="s2">public boolean </span><span class="s1">isModifiable</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">modifiable</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if this piece is resizable.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public boolean </span><span class="s1">isResizable</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">resizable</span><span class="s3">;    </span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if this piece is deformable.</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">3.0</span>
+   <span class="s4">*/</span>
+  <span class="s2">public boolean </span><span class="s1">isDeformable</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">deformable</span><span class="s3">;    </span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns </span><span class="s7">&lt;code&gt;</span><span class="s4">false</span><span class="s7">&lt;/code&gt; </span><span class="s4">if this piece should always keep the same color or texture.</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">3.0</span>
+   <span class="s4">*/</span>
+  <span class="s2">public boolean </span><span class="s1">isTexturable</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">texturable</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the price of this piece of furniture or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt;</span><span class="s4">. </span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">BigDecimal getPrice</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">price</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the Value Added Tax percentage applied to the price of this piece of furniture. </span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">BigDecimal getValueAddedTaxPercentage</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">valueAddedTaxPercentage</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the price currency, noted with ISO 4217 code, or </span><span class="s7">&lt;code&gt;</span><span class="s4">null</span><span class="s7">&lt;/code&gt; </span>
+   <span class="s4">* if it has no price or default currency should be used.</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">3.4</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">String getCurrency</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">currency</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the category of this piece of furniture.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public </span><span class="s1">FurnitureCategory getCategory</span><span class="s3">() {</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">category</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Sets the category of this piece of furniture.</span>
+   <span class="s4">*/</span>
+  <span class="s2">void </span><span class="s1">setCategory</span><span class="s3">(</span><span class="s1">FurnitureCategory category</span><span class="s3">) {</span>
+    <span class="s2">this</span><span class="s3">.</span><span class="s1">category </span><span class="s3">= </span><span class="s1">category</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/** </span>
+   <span class="s4">* Returns </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if this piece and the one in parameter are the same objects.</span>
+   <span class="s4">* Note that, from version 3.6, two pieces of furniture can have the same name.</span>
+   <span class="s4">*/</span>
+  <span class="s1">@Override</span>
+  <span class="s2">public boolean </span><span class="s1">equals</span><span class="s3">(</span><span class="s1">Object obj</span><span class="s3">) {</span>
+    <span class="s2">return super</span><span class="s3">.</span><span class="s1">equals</span><span class="s3">(</span><span class="s1">obj</span><span class="s3">);</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/** </span>
+   <span class="s4">* Returns default hash code.</span>
+   <span class="s4">*/</span>
+   <span class="s1">@Override</span>
+  <span class="s2">public int </span><span class="s1">hashCode</span><span class="s3">() {</span>
+    <span class="s2">return super</span><span class="s3">.</span><span class="s1">hashCode</span><span class="s3">();</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/** </span>
+   <span class="s4">* Compares the names of this piece and the one in parameter.</span>
+   <span class="s4">*/</span>
+  <span class="s2">public int </span><span class="s1">compareTo</span><span class="s3">(</span><span class="s1">CatalogPieceOfFurniture piece</span><span class="s3">) {</span>
+    <span class="s2">int </span><span class="s1">nameComparison </span><span class="s3">= </span><span class="s1">COMPARATOR</span><span class="s3">.</span><span class="s1">compare</span><span class="s3">(</span><span class="s2">this</span><span class="s3">.</span><span class="s1">name</span><span class="s3">, </span><span class="s1">piece</span><span class="s3">.</span><span class="s1">name</span><span class="s3">);</span>
+    <span class="s2">if </span><span class="s3">(</span><span class="s1">nameComparison </span><span class="s3">!= </span><span class="s6">0</span><span class="s3">) {</span>
+      <span class="s2">return </span><span class="s1">nameComparison</span><span class="s3">;</span>
+    <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+      <span class="s2">return this</span><span class="s3">.</span><span class="s1">modifiable </span><span class="s3">== </span><span class="s1">piece</span><span class="s3">.</span><span class="s1">modifiable </span>
+          <span class="s3">? </span><span class="s6">0</span>
+          <span class="s3">: (</span><span class="s2">this</span><span class="s3">.</span><span class="s1">modifiable </span><span class="s3">? </span><span class="s6">1 </span><span class="s3">: -</span><span class="s6">1</span><span class="s3">); </span>
+    <span class="s3">}</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if this piece matches the given </span><span class="s7">&lt;code&gt;</span><span class="s4">filter</span><span class="s7">&lt;/code&gt; </span><span class="s4">text. </span>
+   <span class="s4">* Each substring of the </span><span class="s7">&lt;code&gt;</span><span class="s4">filter</span><span class="s7">&lt;/code&gt; </span><span class="s4">is considered as a search criterion that can match</span>
+   <span class="s4">* the name, the category name, the creator, the description or the tags of this piece.</span>
+   <span class="s4">* </span><span class="s5">@since </span><span class="s4">4.2  </span>
+   <span class="s4">*/</span>
+  <span class="s2">public boolean </span><span class="s1">matchesFilter</span><span class="s3">(</span><span class="s1">String filter</span><span class="s3">) {</span>
+    <span class="s2">byte </span><span class="s3">[][] </span><span class="s1">filterCriteriaCollationKeys </span><span class="s3">= </span><span class="s1">getFilterCollationKeys</span><span class="s3">(</span><span class="s1">filter</span><span class="s3">);</span>
+    <span class="s2">int </span><span class="s1">checkedCriteria </span><span class="s3">= </span><span class="s6">0</span><span class="s3">;</span>
+    <span class="s2">if </span><span class="s3">(</span><span class="s1">filterCriteriaCollationKeys</span><span class="s3">.</span><span class="s1">length </span><span class="s3">&gt; </span><span class="s6">0</span><span class="s3">) {</span>
+      <span class="s2">byte </span><span class="s3">[] </span><span class="s1">furnitureCollationKey </span><span class="s3">= </span><span class="s1">getPieceOfFurnitureCollationKey</span><span class="s3">();</span>
+      <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">i </span><span class="s3">= </span><span class="s6">0</span><span class="s3">; </span><span class="s1">i </span><span class="s3">&lt; </span><span class="s1">filterCriteriaCollationKeys</span><span class="s3">.</span><span class="s1">length</span><span class="s3">; </span><span class="s1">i</span><span class="s3">++) {</span>
+        <span class="s2">if </span><span class="s3">(</span><span class="s1">isSubCollationKey</span><span class="s3">(</span><span class="s1">furnitureCollationKey</span><span class="s3">, </span><span class="s1">filterCriteriaCollationKeys </span><span class="s3">[</span><span class="s1">i</span><span class="s3">], </span><span class="s6">0</span><span class="s3">)) {</span>
+          <span class="s1">checkedCriteria</span><span class="s3">++;</span>
+        <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+          <span class="s2">break</span><span class="s3">;</span>
+        <span class="s3">}</span>
+      <span class="s3">}</span>
+    <span class="s3">}</span>
+    <span class="s2">return </span><span class="s1">checkedCriteria </span><span class="s3">== </span><span class="s1">filterCriteriaCollationKeys</span><span class="s3">.</span><span class="s1">length</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the collation key bytes of each criterion in the given </span><span class="s7">&lt;code&gt;</span><span class="s4">filter</span><span class="s7">&lt;/code&gt;</span><span class="s4">.</span>
+   <span class="s4">*/</span>
+  <span class="s2">private byte </span><span class="s3">[][] </span><span class="s1">getFilterCollationKeys</span><span class="s3">(</span><span class="s1">String filter</span><span class="s3">) {</span>
+    <span class="s2">if </span><span class="s3">(</span><span class="s1">filter</span><span class="s3">.</span><span class="s1">length</span><span class="s3">() == </span><span class="s6">0</span><span class="s3">) {</span>
+      <span class="s2">return </span><span class="s1">EMPTY_CRITERIA</span><span class="s3">;</span>
+    <span class="s3">}</span>
+    <span class="s2">byte </span><span class="s3">[][] </span><span class="s1">filterCollationKeys </span><span class="s3">= </span><span class="s1">recentFilters</span><span class="s3">.</span><span class="s1">get</span><span class="s3">(</span><span class="s1">filter</span><span class="s3">);</span>
+    <span class="s2">if </span><span class="s3">(</span><span class="s1">filterCollationKeys </span><span class="s3">== </span><span class="s2">null</span><span class="s3">) {</span>
+      <span class="s0">// Each substring in filter is a search criterion that must be verified </span>
+      <span class="s1">String </span><span class="s3">[] </span><span class="s1">filterCriteria </span><span class="s3">= </span><span class="s1">filter</span><span class="s3">.</span><span class="s1">split</span><span class="s3">(</span><span class="s8">&quot;</span><span class="s2">\\</span><span class="s8">s|</span><span class="s2">\\</span><span class="s8">p{Punct}|</span><span class="s2">\\</span><span class="s8">|&quot;</span><span class="s3">);</span>
+      <span class="s1">List</span><span class="s3">&lt;</span><span class="s2">byte </span><span class="s3">[]&gt; </span><span class="s1">filterCriteriaCollationKeys </span><span class="s3">= </span><span class="s2">new </span><span class="s1">ArrayList</span><span class="s3">&lt;</span><span class="s2">byte </span><span class="s3">[]&gt;(</span><span class="s1">filterCriteria</span><span class="s3">.</span><span class="s1">length</span><span class="s3">);</span>
+      <span class="s2">for </span><span class="s3">(</span><span class="s1">String criterion </span><span class="s3">: </span><span class="s1">filterCriteria</span><span class="s3">) {</span>
+        <span class="s2">if </span><span class="s3">(</span><span class="s1">criterion</span><span class="s3">.</span><span class="s1">length</span><span class="s3">() &gt; </span><span class="s6">0</span><span class="s3">) {</span>
+          <span class="s1">filterCriteriaCollationKeys</span><span class="s3">.</span><span class="s1">add</span><span class="s3">(</span><span class="s1">COMPARATOR</span><span class="s3">.</span><span class="s1">getCollationKey</span><span class="s3">(</span><span class="s1">criterion</span><span class="s3">).</span><span class="s1">toByteArray</span><span class="s3">());</span>
+        <span class="s3">}</span>
+      <span class="s3">}</span>
+      <span class="s2">if </span><span class="s3">(</span><span class="s1">filterCriteriaCollationKeys</span><span class="s3">.</span><span class="s1">size</span><span class="s3">() == </span><span class="s6">0</span><span class="s3">) {</span>
+        <span class="s1">filterCollationKeys </span><span class="s3">= </span><span class="s1">EMPTY_CRITERIA</span><span class="s3">;</span>
+      <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+        <span class="s1">filterCollationKeys </span><span class="s3">= </span><span class="s1">filterCriteriaCollationKeys</span><span class="s3">.</span><span class="s1">toArray</span><span class="s3">(</span><span class="s2">new byte </span><span class="s3">[</span><span class="s1">filterCriteriaCollationKeys</span><span class="s3">.</span><span class="s1">size</span><span class="s3">()][]);</span>
+      <span class="s3">}</span>
+      <span class="s1">recentFilters</span><span class="s3">.</span><span class="s1">put</span><span class="s3">(</span><span class="s1">filter</span><span class="s3">, </span><span class="s1">filterCollationKeys</span><span class="s3">);</span>
+    <span class="s3">}</span>
+    <span class="s2">return </span><span class="s1">filterCollationKeys</span><span class="s3">;</span>
+  <span class="s3">}</span>
+
+  <span class="s4">/**</span>
+   <span class="s4">* Returns the collation key bytes used to compare the given </span><span class="s7">&lt;code&gt;</span><span class="s4">piece</span><span class="s7">&lt;/code&gt; </span><span class="s4">with filter.</span>
+   <span class="s4">*/</span>
+  <span class="s2">private byte </span><span class="s3">[] </span><span class="s1">getPieceOfFurnitureCollationKey</span><span class="s3">() {</span>
+    <span class="s2">if </span><span class="s3">(</span><span class="s2">this</span><span class="s3">.</span><span class="s1">filterCollationKey </span><span class="s3">== </span><span class="s2">null</span><span class="s3">) {</span>
+      <span class="s0">// Prepare filter string collation key  </span>
+      <span class="s0">// (collect the name, category, creator, description and tags of each piece)</span>
+      <span class="s1">StringBuilder search </span><span class="s3">= </span><span class="s2">new </span><span class="s1">StringBuilder</span><span class="s3">();</span>
+      <span class="s1">search</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s1">getName</span><span class="s3">());</span>
+      <span class="s1">search</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s8">'|'</span><span class="s3">);</span>
+      <span class="s2">if </span><span class="s3">(</span><span class="s1">getCategory</span><span class="s3">() != </span><span class="s2">null</span><span class="s3">) {</span>
+        <span class="s1">search</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s1">getCategory</span><span class="s3">().</span><span class="s1">getName</span><span class="s3">());</span>
+        <span class="s1">search</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s8">'|'</span><span class="s3">);</span>
+      <span class="s3">}</span>
+      <span class="s2">if </span><span class="s3">(</span><span class="s1">getCreator</span><span class="s3">() != </span><span class="s2">null</span><span class="s3">) {</span>
+        <span class="s1">search</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s1">getCreator</span><span class="s3">());</span>
+        <span class="s1">search</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s8">'|'</span><span class="s3">);</span>
+      <span class="s3">}</span>
+      <span class="s2">if </span><span class="s3">(</span><span class="s1">getDescription</span><span class="s3">() != </span><span class="s2">null</span><span class="s3">) {</span>
+        <span class="s1">search</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s1">getDescription</span><span class="s3">());</span>
+        <span class="s1">search</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s8">'|'</span><span class="s3">);</span>
+      <span class="s3">}</span>
+      <span class="s2">for </span><span class="s3">(</span><span class="s1">String tag </span><span class="s3">: </span><span class="s1">getTags</span><span class="s3">()) {</span>
+        <span class="s1">search</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s1">tag</span><span class="s3">);</span>
+        <span class="s1">search</span><span class="s3">.</span><span class="s1">append</span><span class="s3">(</span><span class="s8">'|'</span><span class="s3">);</span>
+      <span class="s3">}</span>
+      
+      <span class="s2">this</span><span class="s3">.</span><span class="s1">filterCollationKey </span><span class="s3">= </span><span class="s1">COMPARATOR</span><span class="s3">.</span><span class="s1">getCollationKey</span><span class="s3">(</span><span class="s1">search</span><span class="s3">.</span><span class="s1">toString</span><span class="s3">()).</span><span class="s1">toByteArray</span><span class="s3">();</span>
+    <span class="s3">}</span>
+    <span class="s2">return this</span><span class="s3">.</span><span class="s1">filterCollationKey</span><span class="s3">;</span>
+  <span class="s3">}</span>
+  
+  <span class="s4">/**</span>
+   <span class="s4">* Returns </span><span class="s7">&lt;code&gt;</span><span class="s4">true</span><span class="s7">&lt;/code&gt; </span><span class="s4">if the given filter collation key is a sub part of the first array collator key.</span>
+   <span class="s4">*/</span>
+  <span class="s2">private boolean </span><span class="s1">isSubCollationKey</span><span class="s3">(</span><span class="s2">byte </span><span class="s3">[] </span><span class="s1">collationKey</span><span class="s3">, </span><span class="s2">byte </span><span class="s3">[] </span><span class="s1">filterCollationKey</span><span class="s3">, </span><span class="s2">int </span><span class="s1">start</span><span class="s3">) {</span>
+    <span class="s0">// Ignore the last 4 bytes of the collator key</span>
+    <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">i </span><span class="s3">= </span><span class="s1">start</span><span class="s3">, </span><span class="s1">n </span><span class="s3">= </span><span class="s1">collationKey</span><span class="s3">.</span><span class="s1">length </span><span class="s3">- </span><span class="s6">4</span><span class="s3">, </span><span class="s1">m </span><span class="s3">= </span><span class="s1">filterCollationKey</span><span class="s3">.</span><span class="s1">length </span><span class="s3">- </span><span class="s6">4</span><span class="s3">; </span><span class="s1">i </span><span class="s3">&lt; </span><span class="s1">n </span><span class="s3">&amp;&amp; </span><span class="s1">i </span><span class="s3">&lt; </span><span class="s1">n </span><span class="s3">- </span><span class="s1">m </span><span class="s3">+ </span><span class="s6">1</span><span class="s3">; </span><span class="s1">i</span><span class="s3">++) {</span>
+      <span class="s2">if </span><span class="s3">(</span><span class="s1">collationKey </span><span class="s3">[</span><span class="s1">i</span><span class="s3">] == </span><span class="s1">filterCollationKey </span><span class="s3">[</span><span class="s6">0</span><span class="s3">]) {</span>
+        <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">j </span><span class="s3">= </span><span class="s6">1</span><span class="s3">; </span><span class="s1">j </span><span class="s3">&lt; </span><span class="s1">m</span><span class="s3">; </span><span class="s1">j</span><span class="s3">++) {</span>
+          <span class="s2">if </span><span class="s3">(</span><span class="s1">collationKey </span><span class="s3">[</span><span class="s1">i </span><span class="s3">+ </span><span class="s1">j</span><span class="s3">] != </span><span class="s1">filterCollationKey </span><span class="s3">[</span><span class="s1">j</span><span class="s3">]) {</span>
+            <span class="s2">return </span><span class="s1">isSubCollationKey</span><span class="s3">(</span><span class="s1">collationKey</span><span class="s3">, </span><span class="s1">filterCollationKey</span><span class="s3">, </span><span class="s1">i </span><span class="s3">+ </span><span class="s6">1</span><span class="s3">);</span>
+          <span class="s3">}</span>
+        <span class="s3">}</span>
+        <span class="s2">return true</span><span class="s3">;</span>
+      <span class="s3">}</span>
+    <span class="s3">}</span>
+    <span class="s2">return false</span><span class="s3">;</span>
+  <span class="s3">}</span>
+<span class="s3">}</span>
+</pre>
+</body>
+</html>
